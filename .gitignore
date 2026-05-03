@@ -1,0 +1,43 @@
+# ── Data (large files — never commit) ──────────────────────────
+data/
+output/
+
+# ── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[oc]
+*.pyo
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+
+# ── Virtual environments ────────────────────────────────────────
+.venv/
+venv/
+env/
+.env
+
+# ── Jupyter ────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Spark local artifacts ───────────────────────────────────────
+metastore_db/
+derby.log
+spark-warehouse/
+
+# ── OS files ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.suo
+*.user
+
+# ── Python version pin (optional to commit) ─────────────────────
+.python-version

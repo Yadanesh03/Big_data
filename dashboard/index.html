@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US vs India YouTube Trending — Comparative Analysis</title>
+  <meta name="description" content="Comparative analysis of US and India YouTube trending videos using PySpark, MongoDB, and Plotly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#cover">
+        <span class="nav-brand-mark">▶</span>
+        Field Report
+      </a>
+      <ul class="nav-links">
+        <li><a href="#cover">Overview</a></li>
+        <li><a href="#s-categories">Categories</a></li>
+        <li><a href="#s-timing">Timing</a></li>
+        <li><a href="#s-engagement">Engagement</a></li>
+        <li><a href="#s-channels">Channels</a></li>
+        <li><a href="#s-pipeline">Pipeline</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── COVER ─────────────────────────────────────────────── -->
+  <section id="cover" class="cover">
+    <div class="cover-inner wrap">
+      <div class="cover-top">
+        <span class="cover-eyebrow fira">BDA Mini Project · US &amp; India · 2020</span>
+        <div class="cover-stamp fira">PySpark · MongoDB · Plotly</div>
+      </div>
+      <div class="cover-rule cover-rule-thick"></div>
+      <h1 class="cover-title">
+        US <em>&amp;</em> India<br />
+        <em>YouTube</em><br />
+        Trending<br />
+        Compared
+      </h1>
+      <div class="cover-rule"></div>
+      <div class="cover-bottom">
+        <p class="cover-abstract">
+          830 MB of trending video data from two markets — United States and India —
+          processed with Apache Spark, stored in MongoDB, and visualised with Plotly.
+          Same algorithm. Different cultures. Revealing patterns.
+        </p>
+        <div class="cover-kpis">
+          <div class="kpi">
+            <span class="kpi-n" data-target="453859">0</span>
+            <span class="kpi-l fira">Total records</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-n" data-target="2">0</span>
+            <span class="kpi-l fira">Countries</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-n" data-target="9">0</span>
+            <span class="kpi-l fira">SQL queries</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-n" data-target="7">0</span>
+            <span class="kpi-l fira">Comparisons</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Country legend -->
+    <div class="wrap">
+      <div class="country-legend">
+        <span class="legend-item">
+          <span class="legend-dot" style="background:#b91c1c"></span>
+          <span class="fira">India</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot" style="background:#1e3a8a"></span>
+          <span class="fira">United States</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 1: CATEGORIES ─────────────────────────────── -->
+  <section id="s-categories" class="report-section">
+    <div class="wrap">
+      <header class="rs-header reveal">
+        <span class="rs-num fira">01</span>
+        <div class="rs-title-block">
+          <h2 class="rs-title">Category<br /><em>Breakdown</em></h2>
+          <p class="rs-sub">What does each country's audience watch? Category distribution reveals cultural content preferences shaped by the YouTube algorithm.</p>
+        </div>
+      </header>
+
+      <div class="chart-solo reveal">
+        <figure class="chart-fig">
+          <div class="chart-frame chart-frame-tall">
+            <div class="plotly-chart" id="chart-q1"
+                 data-src="../output/data/q1_categories.json"
+                 data-type="grouped-hbar"
+                 data-x="video_count" data-y="category_name"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q1 · COUNT(*) GROUP BY country, category_name · Top 10 per country</span>
+            <strong>Trending Video Count — US vs India</strong>
+            <p>Grouped bars reveal which categories dominate each market. Expect Entertainment to lead India; News &amp; Politics and Music to feature heavily in the US.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="chart-pair reveal">
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-avgviews"
+                 data-src="../output/data/q2_avg_metrics.json"
+                 data-type="grouped-hbar"
+                 data-x="avg_views" data-y="category_name"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q2 · AVG(view_count) GROUP BY country, category_name</span>
+            <strong>Average Views per Category</strong>
+            <p>Scale of viewership differs by market. US channels often have larger subscriber bases; India's Entertainment category packs viral density.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-q7"
+                 data-src="../output/data/q7_like_ratio.json"
+                 data-type="grouped-hbar"
+                 data-x="avg_like_view_ratio" data-y="category_name"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q7 · AVG(likes/view_count) GROUP BY country, category_name</span>
+            <strong>Like / View Ratio — Engagement Quality</strong>
+            <p>A cultural signal — which country's audience actively endorses content rather than passively consuming it?</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="chart-solo reveal">
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-q3"
+                 data-src="../output/data/q3_days_to_trend.json"
+                 data-type="grouped-hbar"
+                 data-x="avg_days_to_trend" data-y="category_name"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q3 · AVG(days_to_trend) GROUP BY country, category_name</span>
+            <strong>Average Days to Trend per Category</strong>
+            <p>How fast does the algorithm surface content in each market? Shorter = faster trending cycle. News &amp; Politics should trend near-instantly.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 2: TIMING ──────────────────────────────────── -->
+  <section id="s-timing" class="report-section rs-alt">
+    <div class="wrap">
+      <header class="rs-header reveal">
+        <span class="rs-num fira">02</span>
+        <div class="rs-title-block">
+          <h2 class="rs-title">Upload<br /><em>Timing</em></h2>
+          <p class="rs-sub">Creator upload behaviour varies by timezone and culture. Both series are in UTC — India is UTC+5:30, US is UTC−5 to UTC−8.</p>
+        </div>
+      </header>
+
+      <div class="chart-pair reveal">
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-q4"
+                 data-src="../output/data/q4_by_dow.json"
+                 data-type="grouped-vbar"
+                 data-x="day_of_week" data-y="video_count"
+                 data-sortorder='["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]'></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q4 · dayofweek(publish_ts) GROUP BY country</span>
+            <strong>Video Count by Day of Week</strong>
+            <p>Are weekday patterns consistent across both markets? Creator cadence may differ by culture and platform norms.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-q5"
+                 data-src="../output/data/q5_by_hour.json"
+                 data-type="dual-line"
+                 data-x="hour" data-y="video_count"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q5 · hour(publish_ts) GROUP BY country · UTC</span>
+            <strong>Video Count by Publish Hour (UTC)</strong>
+            <p>The hour peaks for India and the US will be offset by timezones. The two curves together reveal global upload windows.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3: ENGAGEMENT ─────────────────────────────── -->
+  <section id="s-engagement" class="report-section">
+    <div class="wrap">
+      <header class="rs-header reveal">
+        <span class="rs-num fira">03</span>
+        <div class="rs-title-block">
+          <h2 class="rs-title">Views vs<br /><em>Engagement</em></h2>
+          <p class="rs-sub">Views vs likes for a 10% sample from each country. Circle = India · Diamond = US. Hover any point for details.</p>
+        </div>
+      </header>
+
+      <div class="chart-solo reveal">
+        <figure class="chart-fig">
+          <div class="chart-frame chart-frame-tall">
+            <div class="plotly-chart" id="chart-scatter"
+                 data-src="../output/data/scatter.json"
+                 data-type="scatter"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">df.sample(0.10) per country · ~20K points each · circle=India · diamond=US</span>
+            <strong>Views vs Likes — US &amp; India Combined</strong>
+            <p>Do the two countries form separate clusters or overlap? Outliers in the US dataset tend to be larger-scale viral events; India shows denser activity at lower view counts.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4: CHANNELS ───────────────────────────────── -->
+  <section id="s-channels" class="report-section rs-alt">
+    <div class="wrap">
+      <header class="rs-header reveal">
+        <span class="rs-num fira">04</span>
+        <div class="rs-title-block">
+          <h2 class="rs-title">Top<br /><em>Channels</em></h2>
+          <p class="rs-sub">The channels that dominate each country's trending page are entirely different — a testament to how local content drives platform engagement.</p>
+        </div>
+      </header>
+
+      <div class="chart-pair reveal">
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-q6-india"
+                 data-src="../output/data/q6_channels.json"
+                 data-type="grouped-hbar"
+                 data-x="trending_videos" data-y="channel"
+                 data-country="India"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q6 · COUNT(DISTINCT video_id) · India · Top 10</span>
+            <strong>Top 10 Channels — India</strong>
+            <p>Indian TV networks dominate — regional language channels and reality TV drive high trending frequency.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="chart-fig">
+          <div class="chart-frame">
+            <div class="plotly-chart" id="chart-q6-us"
+                 data-src="../output/data/q6_channels.json"
+                 data-type="grouped-hbar"
+                 data-x="trending_videos" data-y="channel"
+                 data-country="US"></div>
+          </div>
+          <figcaption>
+            <span class="fig-label fira">Q6 · COUNT(DISTINCT video_id) · US · Top 10</span>
+            <strong>Top 10 Channels — United States</strong>
+            <p>US trending channels skew toward mainstream media, late-night TV clips, and established YouTube creators.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 5: PIPELINE ───────────────────────────────── -->
+  <section id="s-pipeline" class="report-section">
+    <div class="wrap">
+      <header class="rs-header reveal">
+        <span class="rs-num fira">05</span>
+        <div class="rs-title-block">
+          <h2 class="rs-title">Data<br /><em>Pipeline</em></h2>
+          <p class="rs-sub">Both datasets share identical schemas — the same loader handles both. A <code class="fira">country</code> column is injected at load time.</p>
+        </div>
+      </header>
+
+      <div class="pipeline reveal">
+        <div class="pipe-node">
+          <div class="pipe-dot"></div>
+          <span class="pipe-tag fira">Step 01</span>
+          <strong>Two CSVs</strong>
+          <p>IN + US · 830 MB · identical 16-column schemas · <code class="fira">country</code> label injected per file</p>
+        </div>
+        <div class="pipe-node">
+          <div class="pipe-dot"></div>
+          <span class="pipe-tag fira">Step 02</span>
+          <strong>PySpark Union</strong>
+          <p>Both DFs cleaned independently, unioned into one DataFrame, cached for all downstream steps</p>
+        </div>
+        <div class="pipe-node">
+          <div class="pipe-dot"></div>
+          <span class="pipe-tag fira">Step 03</span>
+          <strong>Spark SQL</strong>
+          <p>9 queries · all <code class="fira">GROUP BY country</code> · 7 per-country + 2 comparative summaries</p>
+        </div>
+        <div class="pipe-node">
+          <div class="pipe-dot"></div>
+          <span class="pipe-tag fira">Step 04</span>
+          <strong>MongoDB</strong>
+          <p><code class="fira">country</code> field stored per document · 3 aggregation pipelines query across countries</p>
+        </div>
+        <div class="pipe-node">
+          <div class="pipe-dot"></div>
+          <span class="pipe-tag fira">Step 05</span>
+          <strong>Plotly.js</strong>
+          <p>JSON keyed by country · grouped bars · dual lines · country-shaped scatter</p>
+        </div>
+      </div>
+
+      <div class="specs reveal">
+        <div class="spec-row">
+          <span class="spec-k fira">Data</span>
+          <span class="spec-v">IN + US · both from Kaggle <code class="fira">datasnaek/youtube-new</code> · identical schemas</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k fira">PySpark</span>
+          <span class="spec-v"><code class="fira">local[*]</code> · 6 GB driver · <code class="fira">df.union()</code> after per-country cleaning · cached</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k fira">MongoDB</span>
+          <span class="spec-v"><code class="fira">localhost:27017</code> · collection <code class="fira">trending_videos</code> · country field enables <code class="fira">$match</code> per market</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k fira">Chart colours</span>
+          <span class="spec-v">India = <code class="fira">#b91c1c</code> (deep red) · US = <code class="fira">#1e3a8a</code> (navy) · consistent across all charts</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k fira">Entrypoint</span>
+          <span class="spec-v"><code class="fira">python main.py</code> → <code class="fira">python serve.py</code></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="fira footer-left">US &amp; India YouTube Trending Comparison · BDA Mini Project</span>
+      <span class="fira footer-right">PySpark · MongoDB · Plotly.js</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
